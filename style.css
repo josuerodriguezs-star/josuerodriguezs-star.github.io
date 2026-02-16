@@ -1,0 +1,421 @@
+/* CYBER-ACADEMIC RESET */
+:root {
+    --bg-deep: #050505;
+    --bg-darker: #0d0d0d;
+    --accent-cian: #00E5FF;
+    --accent-magenta: #FF00E5;
+    --accent-lime: #CCFF00;
+    --glass-heavy: rgba(10, 10, 10, 0.85);
+    --neon-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    --neon-glow-cian: 0 0 10px var(--accent-cian), 0 0 20px rgba(0, 229, 255, 0.2);
+    --neon-glow-magenta: 0 0 10px var(--accent-magenta), 0 0 20px rgba(255, 0, 229, 0.2);
+    --neon-glow-lime: 0 0 10px var(--accent-lime), 0 0 20px rgba(204, 255, 0, 0.2);
+}
+
+.glow-cian {
+    color: var(--accent-cian);
+    text-shadow: var(--neon-glow-cian);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.glow-magenta {
+    color: var(--accent-magenta);
+    text-shadow: var(--neon-glow-magenta);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.glow-lime {
+    color: var(--accent-lime);
+    text-shadow: var(--neon-glow-lime);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: #e0e0e0;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('Imagen1.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ASSET LINKING & SECTION TEXTURES */
+#hero {
+    background: transparent;
+    height: 100vh;
+}
+
+.parallax-section {
+    min-height: auto;
+    background: rgba(5, 5, 5, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 100px 5%;
+    position: relative;
+}
+
+#laboratorio,
+#auditoria,
+#bibliografia {
+    background: rgba(5, 5, 5, 0.5);
+    /* Let global background show through */
+}
+
+#mapa-4d {
+    background: radial-gradient(circle at center, rgba(13, 13, 13, 0.2), rgba(5, 5, 5, 0.8));
+    background-size: cover;
+}
+
+/* EVOLUTION COMPARATIVE */
+.evolution-container {
+    display: flex;
+    gap: 40px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px 0;
+}
+
+.evolution-card {
+    flex: 1;
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 35px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.evolution-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(25, 25, 25, 0.8);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.evolution-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+
+.ancestor-card::before {
+    background: #444;
+}
+
+.evolution-card-real::before {
+    background: var(--accent-cian);
+    box-shadow: var(--neon-shadow);
+}
+
+/* VERTICAL TIMELINE */
+.timeline-v {
+    position: relative;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.timeline-v::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+}
+
+.timeline-item {
+    padding-left: 60px;
+    margin-bottom: 40px;
+    position: relative;
+    opacity: 0.8;
+    transition: 0.5s;
+}
+
+.timeline-item:hover {
+    opacity: 1;
+    transform: translateX(10px);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 14px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background: #444;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: var(--accent-cian);
+    box-shadow: 0 0 10px var(--accent-cian);
+}
+
+.timeline-date {
+    font-weight: 900;
+    color: var(--accent-cian);
+    font-size: 1.2rem;
+    display: block;
+}
+
+/* SECTION HEADERS */
+.section-title-alt {
+    text-transform: uppercase;
+    letter-spacing: 15px;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+    font-size: 2.2rem;
+}
+
+.section-title-alt::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(8px);
+}
+
+/* HERO BACKGROUND */
+#hero .parallax-bg {
+    background-image: linear-gradient(rgba(13, 13, 13, 0.7), rgba(13, 13, 13, 0.7)), url('Imagen1.jpg');
+}
+
+/* THEORY CARDS WITH IMAGES */
+.theory-card {
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theory-card[data-author="vygotsky"] {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url('Imagen2.jpg');
+}
+
+.theory-card[data-author="luria"] {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url('Imagen3.jpg');
+}
+
+.theory-card[data-author="minsky"] {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent), url('Imagen4.jpg');
+}
+
+.theory-card:hover {
+    transform: scale(1.02);
+    border-color: var(--accent-cian);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+}
+
+.theory-content {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.synthetic-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.synthetic-list li {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+    color: #aaa;
+    transition: color 0.3s;
+}
+
+.synthetic-list li::before {
+    content: ">>";
+    position: absolute;
+    left: 0;
+    color: var(--accent-cian);
+    font-family: monospace;
+    font-weight: 900;
+}
+
+.synthetic-list li:hover {
+    color: #fff;
+}
+
+/* NARRATIVE PILLARS */
+.narrative-block {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.decision-pillar {
+    flex: 1;
+    border-left: 2px solid var(--accent-cian);
+    padding-left: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 20px;
+    border-radius: 0 15px 15px 0;
+}
+
+.decision-pillar h4 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.decision-pillar p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* SOLEMN FOOTER */
+footer {
+    padding: 80px 40px;
+    background: #050505;
+    border-top: 1px solid #1a1a1a;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 1.2rem;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 900;
+}
+
+.footer-author {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #eee;
+}
+
+.footer-position {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--accent-cian);
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+.audit-tag {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #444;
+    border-top: 1px solid #111;
+    padding-top: 20px;
+    display: inline-block;
+}
+
+/* SCANLINE & DATA FLOW */
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+.glass-pane::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: scanline 4s linear infinite;
+    pointer-events: none;
+}
+
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: all 0.5s ease-out;
+}
+
+/* BLUEPRINT MATH */
+.formula-box {
+    font-size: 2rem;
+    margin: 40px auto;
+    padding: 50px;
+    background: radial-gradient(circle at center, rgba(0, 229, 255, 0.05), transparent);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    position: relative;
+    clip-path: polygon(5% 0, 100% 0, 100% 80%, 95% 100%, 0 100%, 0 20%);
+}
+
+.formula-box::before {
+    content: "EQUATION_3PL_MODEL";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: monospace;
+    font-size: 0.6rem;
+    color: var(--accent-cian);
+    opacity: 0.5;
+}
